@@ -6,7 +6,7 @@ This system screens resumes for hiring. It is built with n8n, Google Gemini, the
 
 A candidate fills in a form, picks a job role and uploads a resume. The system pulls up the job description for that role and stores both documents in a vector database. An AI agent then answers recruiters' questions about the candidates.
 
-The repository also includes an **agent skill** (`resume-screener-skill/`). It scores a resume against a job description and recommends whether to shortlist the candidate.
+The repository also includes an **agent skill** (`resume-screener/`). It scores a resume against a job description and recommends whether to shortlist the candidate.
 
 ## Contents
 
@@ -80,7 +80,7 @@ Users can ask questions in the n8n chat or call the webhook. Webhook answers com
 ├── Hr Automation Sys (1).json    # Workflow with the webhook API, chat agent and memory
 ├── Task (2).json                 # Workflow that extracts PDF text and has the strict agent prompt
 ├── Hackathon Video.mp4           # Demo video
-└── resume-screener-skill/        # Agent skill package (see below)
+└── resume-screener/        # Agent skill package (see below)
     ├── SKILL.md
     ├── references/
     │   ├── scoring-rubric.md
@@ -103,7 +103,7 @@ Credentials, instance IDs and webhook IDs have been removed from all workflow fi
 4. Upload one job description PDF per role to Google Drive. Name each file after its role: `Backend Developer`, `Frontend Developer`, `Sqa Engineer`, `Data Scientist`.
 5. Activate the workflow, open the form URL and submit a resume.
 
-`resume-screener-skill/n8n/SETUP.md` has more detail.
+`resume-screener/n8n/SETUP.md` has more detail.
 
 ## 6. API Reference
 
@@ -146,7 +146,7 @@ While you build the workflow, use `/webhook-test/LLM` instead of `/webhook/LLM`.
 
 ## 7. Agent Skill: resume-screener
 
-The `resume-screener-skill/` folder packages this project as an agent skill. Its `SKILL.md` follows the standard skill format: YAML frontmatter, then instructions for the agent.
+The `resume-screener/` folder packages this project as an agent skill. Its `SKILL.md` follows the standard skill format: YAML frontmatter, then instructions for the agent.
 
 Given a resume and a job description, the skill returns:
 
