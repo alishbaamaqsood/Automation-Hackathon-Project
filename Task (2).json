@@ -46,8 +46,7 @@
         272
       ],
       "id": "c491a1b6-7a8a-401b-90e4-74460c56e9d0",
-      "name": "On form submission",
-      "webhookId": "d584bb4b-cf9c-4470-a501-fc9c80f71991"
+      "name": "On form submission"
     },
     {
       "parameters": {
@@ -189,13 +188,7 @@
         -384
       ],
       "id": "38bae784-1abd-4265-ad0a-ae82d3462712",
-      "name": "Download file",
-      "credentials": {
-        "googleDriveOAuth2Api": {
-          "id": "xyiIdYwHbKInGQIn",
-          "name": "Google Drive account 8"
-        }
-      }
+      "name": "Download file"
     },
     {
       "parameters": {
@@ -212,13 +205,7 @@
         -384
       ],
       "id": "c10ee21c-2321-4b8e-884c-c0e8d9529cc4",
-      "name": "Search files and folders",
-      "credentials": {
-        "googleDriveOAuth2Api": {
-          "id": "xyiIdYwHbKInGQIn",
-          "name": "Google Drive account 8"
-        }
-      }
+      "name": "Search files and folders"
     },
     {
       "parameters": {
@@ -235,13 +222,7 @@
         -192
       ],
       "id": "a43c249f-2078-41e8-94e8-2db8a41f669b",
-      "name": "Search files and folders1",
-      "credentials": {
-        "googleDriveOAuth2Api": {
-          "id": "xyiIdYwHbKInGQIn",
-          "name": "Google Drive account 8"
-        }
-      }
+      "name": "Search files and folders1"
     },
     {
       "parameters": {
@@ -260,13 +241,7 @@
         -192
       ],
       "id": "85005925-1f5d-4db2-a36a-90bc4e02a3a0",
-      "name": "Download file1",
-      "credentials": {
-        "googleDriveOAuth2Api": {
-          "id": "xyiIdYwHbKInGQIn",
-          "name": "Google Drive account 8"
-        }
-      }
+      "name": "Download file1"
     },
     {
       "parameters": {
@@ -283,13 +258,7 @@
         0
       ],
       "id": "48d1c1ae-80a1-482d-8289-bd658edd6951",
-      "name": "Search files and folders2",
-      "credentials": {
-        "googleDriveOAuth2Api": {
-          "id": "xyiIdYwHbKInGQIn",
-          "name": "Google Drive account 8"
-        }
-      }
+      "name": "Search files and folders2"
     },
     {
       "parameters": {
@@ -306,13 +275,7 @@
         208
       ],
       "id": "7d7a25b1-5033-4fa7-8dbb-eae718563337",
-      "name": "Search files and folders3",
-      "credentials": {
-        "googleDriveOAuth2Api": {
-          "id": "xyiIdYwHbKInGQIn",
-          "name": "Google Drive account 8"
-        }
-      }
+      "name": "Search files and folders3"
     },
     {
       "parameters": {
@@ -331,13 +294,7 @@
         0
       ],
       "id": "2b77f5a5-ccda-4dfc-9d75-b0becd8a3727",
-      "name": "Download file2",
-      "credentials": {
-        "googleDriveOAuth2Api": {
-          "id": "xyiIdYwHbKInGQIn",
-          "name": "Google Drive account 8"
-        }
-      }
+      "name": "Download file2"
     },
     {
       "parameters": {
@@ -356,13 +313,7 @@
         208
       ],
       "id": "617f5711-234f-44d4-abed-06b4f2bb72a3",
-      "name": "Download file3",
-      "credentials": {
-        "googleDriveOAuth2Api": {
-          "id": "xyiIdYwHbKInGQIn",
-          "name": "Google Drive account 8"
-        }
-      }
+      "name": "Download file3"
     },
     {
       "parameters": {
@@ -534,9 +485,9 @@
         "mode": "insert",
         "pineconeIndex": {
           "__rl": true,
-          "value": "resumefilterr",
+          "value": "YOUR_PINECONE_INDEX",
           "mode": "list",
-          "cachedResultName": "resumefilterr"
+          "cachedResultName": "YOUR_PINECONE_INDEX"
         },
         "options": {}
       },
@@ -547,13 +498,7 @@
         -112
       ],
       "id": "abe12526-4a59-4c92-aec1-5215d14f4dfb",
-      "name": "Pinecone Vector Store1",
-      "credentials": {
-        "pineconeApi": {
-          "id": "lBTrqsnoyh3Syiii",
-          "name": "PineconeApi account 2"
-        }
-      }
+      "name": "Pinecone Vector Store1"
     },
     {
       "parameters": {
@@ -566,13 +511,7 @@
         128
       ],
       "id": "360fd32b-15aa-4582-bee7-70b165fbdd3c",
-      "name": "Embeddings Google Gemini1",
-      "credentials": {
-        "googlePalmApi": {
-          "id": "HFHhniPEASZ5ULZK",
-          "name": "Google Gemini(PaLM) Api account 3"
-        }
-      }
+      "name": "Embeddings Google Gemini1"
     },
     {
       "parameters": {
@@ -629,8 +568,7 @@
         -240
       ],
       "id": "5a4c3191-87e1-4566-9c20-9b65c2e6e6d1",
-      "name": "When chat message received",
-      "webhookId": "83121cab-313b-45c9-805c-aee8684cbcf8"
+      "name": "When chat message received"
     },
     {
       "parameters": {
@@ -643,13 +581,7 @@
         -144
       ],
       "id": "ec766be0-4901-4cac-b4f7-dd4bd1a02227",
-      "name": "Google Gemini Chat Model",
-      "credentials": {
-        "googlePalmApi": {
-          "id": "rJtnecfHkOXwoWj9",
-          "name": "Google Gemini(PaLM) Api account"
-        }
-      }
+      "name": "Google Gemini Chat Model"
     },
     {
       "parameters": {
@@ -662,21 +594,15 @@
         32
       ],
       "id": "5b823ef9-ae08-4084-a208-eacfc83d64e9",
-      "name": "Google Gemini Chat Model1",
-      "credentials": {
-        "googlePalmApi": {
-          "id": "rJtnecfHkOXwoWj9",
-          "name": "Google Gemini(PaLM) Api account"
-        }
-      }
+      "name": "Google Gemini Chat Model1"
     },
     {
       "parameters": {
         "pineconeIndex": {
           "__rl": true,
-          "value": "resumefilterr",
+          "value": "YOUR_PINECONE_INDEX",
           "mode": "list",
-          "cachedResultName": "resumefilterr"
+          "cachedResultName": "YOUR_PINECONE_INDEX"
         },
         "options": {}
       },
@@ -687,13 +613,7 @@
         48
       ],
       "id": "31742194-07b6-4ea8-b784-0be0ac0700be",
-      "name": "Pinecone Vector Store",
-      "credentials": {
-        "pineconeApi": {
-          "id": "lBTrqsnoyh3Syiii",
-          "name": "PineconeApi account 2"
-        }
-      }
+      "name": "Pinecone Vector Store"
     },
     {
       "parameters": {
@@ -706,16 +626,9 @@
         224
       ],
       "id": "e14be6e9-8b32-4862-8f25-b2d860c3f23e",
-      "name": "Embeddings Google Gemini",
-      "credentials": {
-        "googlePalmApi": {
-          "id": "rJtnecfHkOXwoWj9",
-          "name": "Google Gemini(PaLM) Api account"
-        }
-      }
+      "name": "Embeddings Google Gemini"
     }
   ],
-  "pinData": {},
   "connections": {
     "On form submission": {
       "main": [
@@ -1057,10 +970,6 @@
     "executionOrder": "v1"
   },
   "versionId": "08ba89fd-21fa-4474-a531-65947501bfb0",
-  "meta": {
-    "templateCredsSetupCompleted": true,
-    "instanceId": "3ef003929c847968691c39fe8a46762385b4c67665dfa70ea60a194f5956210e"
-  },
   "id": "yKBTYhL9vytZtqGx",
   "tags": []
 }
