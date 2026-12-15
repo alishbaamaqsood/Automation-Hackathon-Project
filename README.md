@@ -80,7 +80,7 @@ Users can ask questions in the n8n chat or call the webhook. Webhook answers com
 ├── Hr Automation Sys (1).json    # Workflow with the webhook API, chat agent and memory
 ├── Task (2).json                 # Workflow that extracts PDF text and has the strict agent prompt
 ├── Hackathon Video.mp4           # Demo video
-└── resume-screener/        # Agent skill package (see below)
+└── resume-screener/              # Agent skill package (see below)
     ├── SKILL.md
     ├── references/
     │   ├── scoring-rubric.md
