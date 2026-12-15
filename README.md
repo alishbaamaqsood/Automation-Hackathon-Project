@@ -1,4 +1,6 @@
-# 🚀 Smart Resume Filter
+# Smart Resume Filter
+
+AI-powered resume screening for HR teams, built for an automation hackathon.
 
 This system screens resumes for hiring. It is built with n8n, Google Gemini, the Pinecone vector database and Google Drive.
 
@@ -6,24 +8,31 @@ A candidate fills in a form, picks a job role and uploads a resume. The system p
 
 The repository also includes an **agent skill** (`resume-screener-skill/`). It scores a resume against a job description and recommends whether to shortlist the candidate.
 
-> Built for an automation hackathon. A demo is in `Hackathon Video.mp4`.
+## Contents
 
----
+1. [Features](#1-features)
+2. [Tech Stack](#2-tech-stack)
+3. [How It Works](#3-how-it-works)
+4. [Repository Structure](#4-repository-structure)
+5. [Setup](#5-setup)
+6. [API Reference](#6-api-reference)
+7. [Agent Skill: resume-screener](#7-agent-skill-resume-screener)
+8. [Fairness and Privacy](#8-fairness-and-privacy)
+9. [Limitations and Future Work](#9-limitations-and-future-work)
+10. [Author](#10-author)
 
-## ✨ Key Features
+## 1. Features
 
-- 📄 Resume upload through an n8n form
-- 🎯 Job role selection: Backend Developer, Frontend Developer, SQA Engineer, Data Scientist
-- 📂 The job description for the chosen role is fetched from Google Drive
-- 🧠 Resumes and job descriptions are stored in Pinecone with Gemini embeddings (`gemini-embedding-001`)
-- 🤖 An AI agent (Google Gemini, built with LangChain nodes in n8n) answers questions using only the stored data
-- 💬 Chat trigger with conversation memory
-- 📡 Webhook API so the agent can be used from other apps
-- 📊 Fit scoring and shortlisting through the agent skill
+- Resume upload through an n8n form
+- Job role selection: Backend Developer, Frontend Developer, SQA Engineer, Data Scientist
+- The job description for the chosen role is fetched from Google Drive
+- Resumes and job descriptions are stored in Pinecone with Gemini embeddings (`gemini-embedding-001`)
+- An AI agent (Google Gemini, built with LangChain nodes in n8n) answers questions using only the stored data
+- Chat trigger with conversation memory
+- Webhook API so the agent can be used from other apps
+- Fit scoring and shortlisting through the agent skill
 
----
-
-## 🛠 Tech Stack
+## 2. Tech Stack
 
 | Part | Tool |
 |------|------|
@@ -35,34 +44,37 @@ The repository also includes an **agent skill** (`resume-screener-skill/`). It s
 | Agent framework | LangChain nodes in n8n |
 | API | n8n Webhook (REST) |
 
----
+## 3. How It Works
 
-## 🔄 How It Works
+### 3.1 Form submission
 
-### 1️⃣ Form submission
 The candidate picks a job role and uploads a resume (PDF).
 
-### 2️⃣ Job description lookup
+### 3.2 Job description lookup
+
 A **Switch** node sends each role down its own path. That path searches Google Drive for a file with the role's name and downloads it.
 
-### 3️⃣ Text extraction
+### 3.3 Text extraction
+
 `Task (2).json` only: the PDFs are converted to text, which is saved in a `job_description_text` field.
 
-### 4️⃣ Embedding and storage
+### 3.4 Embedding and storage
+
 The documents are split into chunks, embedded with Gemini and inserted into a Pinecone index.
 
-### 5️⃣ AI agent
+### 3.5 AI agent
+
 The agent searches Pinecone through a **Vector Store Tool**. It follows strict rules:
+
 - It uses only the retrieved data. If something is missing, it says so instead of guessing.
 - Its answers are short and neutral, with bullet points and a limit of 150 words.
 - Dates, job titles and university names are shown in **bold**.
 
-### 6️⃣ Response
+### 3.6 Response
+
 Users can ask questions in the n8n chat or call the webhook. Webhook answers come back in the HTTP response.
 
----
-
-## 📁 Repository Structure
+## 4. Repository Structure
 
 ```
 ├── Hr Automation Sys (1).json    # Workflow with the webhook API, chat agent and memory
@@ -80,9 +92,7 @@ Users can ask questions in the n8n chat or call the webhook. Webhook answers com
 
 Credentials, instance IDs and webhook IDs have been removed from all workflow files.
 
----
-
-## ⚙️ Setup
+## 5. Setup
 
 1. Import a workflow into n8n: **Workflows → Import from File**.
 2. Create these credentials in n8n and select them on the matching nodes:
@@ -95,13 +105,11 @@ Credentials, instance IDs and webhook IDs have been removed from all workflow fi
 
 `resume-screener-skill/n8n/SETUP.md` has more detail.
 
----
-
-## 📡 API Endpoint
+## 6. API Reference
 
 `Hr Automation Sys (1).json` exposes the AI agent through a webhook.
 
-### POST Request
+### Request
 
 ```
 POST https://<your-n8n-host>/webhook/LLM
@@ -122,7 +130,7 @@ Content-Type: application/json
 | `sessionId` | Identifies the conversation for chat memory |
 | `action` | The chat action (`sendMessage`) |
 
-### Example with curl
+### Example (curl)
 
 ```bash
 curl -X POST "https://<your-n8n-host>/webhook/LLM" \
@@ -136,9 +144,7 @@ The answer is returned in the HTTP response body.
 
 While you build the workflow, use `/webhook-test/LLM` instead of `/webhook/LLM`.
 
----
-
-## 🧩 Agent Skill: resume-screener
+## 7. Agent Skill: resume-screener
 
 The `resume-screener-skill/` folder packages this project as an agent skill. Its `SKILL.md` follows the standard skill format: YAML frontmatter, then instructions for the agent.
 
@@ -161,25 +167,21 @@ It also answers factual questions about a resume and ranks several resumes for t
 
 To use the skill, add the folder (or a zip with `SKILL.md` at its root) to any agent that supports skills.
 
----
-
-## 🔒 Fairness and Privacy
+## 8. Fairness and Privacy
 
 - Scores use only job-related evidence. Name, gender, age, religion, nationality and similar personal details are ignored.
 - The output helps a human recruiter decide. It is not an automatic hiring decision.
 - Resumes contain personal data. Tell applicants how their data is used, and delete old entries from your Pinecone index when you no longer need them.
 
----
-
-## 🚧 Limitations and Future Work
+## 9. Limitations and Future Work
 
 - The workflows store resumes and let you ask questions about them, but they do not score them. Scoring is done by the agent skill.
 - The form mentions logging results to a sheet and notifying HR and the applicant. These steps are not built yet.
 - Job descriptions are found by searching Drive for the role name, so each file name must match its role exactly.
 - Planned: run the skill's scoring rubric inside the n8n workflow, log results to Google Sheets and send emails to HR and applicants.
 
----
-
-## 👩‍💻 Author
+## 10. Author
 
 **Alishba Maqsood**
+
+Demo video: `Hackathon Video.mp4`
