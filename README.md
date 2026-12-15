@@ -74,3 +74,25 @@ Candidate submits:
 ### POST Request
 
 
+## Agent Skill: resume-screener
+
+The `resume-screener-skill/` folder packages this project as an agent skill. Its `SKILL.md` follows the standard skill format: YAML frontmatter, then instructions for the agent.
+
+Given a resume and a job description, the skill returns:
+
+- a 0-100 fit score
+- matched and missing requirements, with evidence quoted from the resume
+- a shortlist, maybe or reject recommendation
+- interview questions that probe the gaps
+
+It also answers factual questions about a resume and ranks several resumes against one role.
+
+| File | Purpose |
+|------|---------|
+| `SKILL.md` | Main skill instructions |
+| `references/scoring-rubric.md` | Scoring formula and recommendation thresholds |
+| `references/sample-job-descriptions.md` | Generic job descriptions for the four roles |
+| `n8n/resume-filter-workflow.json` | The workflow without credentials, ready to import into n8n |
+| `n8n/SETUP.md` | n8n import and credential setup steps |
+
+Score results are decision support for a human recruiter, not an automatic hiring decision.
