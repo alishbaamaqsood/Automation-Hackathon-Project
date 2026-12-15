@@ -1,98 +1,185 @@
 # 🚀 Smart Resume Filter
 
-An intelligent hiring automation system that streamlines resume screening using AI, vector search, and workflow automation.
+This system screens resumes for hiring. It is built with n8n, Google Gemini, the Pinecone vector database and Google Drive.
 
+A candidate fills in a form, picks a job role and uploads a resume. The system pulls up the job description for that role and stores both documents in a vector database. An AI agent then answers recruiters' questions about the candidates.
 
-## 📌 Project Overview
+The repository also includes an **agent skill** (`resume-screener-skill/`). It scores a resume against a job description and recommends whether to shortlist the candidate.
 
-The AI-Powered HR Automation System automates the candidate screening process by analyzing resumes against job descriptions using Artificial Intelligence.
+> Built for an automation hackathon. A demo is in `Hackathon Video.mp4`.
 
-When a candidate submits their resume and selects a job role, the system:
-
-- Automatically downloads the resume
-- Retrieves the relevant job description
-- Converts documents into embeddings
-- Stores and searches data using a vector database
-- Uses AI to evaluate resume-job compatibility
-- Generates suitability analysis
-- Returns structured evaluation results
-
-This eliminates manual resume screening and improves hiring efficiency.
-
+---
 
 ## ✨ Key Features
 
-- 📄 Resume Upload via Form
-- 🎯 Job Role Selection (Backend, Frontend, SQA, Data Scientist)
-- 📂 Automatic Job Description Retrieval (Google Drive)
-- 🤖 AI Resume Analysis using Google Gemini
-- 🧠 Vector Search with Pinecone
-- 💬 AI Agent with Memory
-- 📡 Webhook-based API Endpoint
-- 🔍 Smart Resume-Job Matching
-- 📊 Structured Evaluation Output
+- 📄 Resume upload through an n8n form
+- 🎯 Job role selection: Backend Developer, Frontend Developer, SQA Engineer, Data Scientist
+- 📂 The job description for the chosen role is fetched from Google Drive
+- 🧠 Resumes and job descriptions are stored in Pinecone with Gemini embeddings (`gemini-embedding-001`)
+- 🤖 An AI agent (Google Gemini, built with LangChain nodes in n8n) answers questions using only the stored data
+- 💬 Chat trigger with conversation memory
+- 📡 Webhook API so the agent can be used from other apps
+- 📊 Fit scoring and shortlisting through the agent skill
 
+---
 
 ## 🛠 Tech Stack
 
-- **Automation Platform:** n8n
-- **AI Model:** Google Gemini
-- **Embeddings:** Gemini Embeddings
-- **Vector Database:** Pinecone
-- **File Storage:** Google Drive
-- **Agent Framework:** LangChain (via n8n)
-- **API Handling:** Webhooks (REST)
+| Part | Tool |
+|------|------|
+| Automation platform | n8n |
+| Language model | Google Gemini |
+| Embeddings | Gemini Embeddings (`gemini-embedding-001`) |
+| Vector database | Pinecone |
+| File storage | Google Drive |
+| Agent framework | LangChain nodes in n8n |
+| API | n8n Webhook (REST) |
 
+---
 
-## 🔄 System Workflow
+## 🔄 How It Works
 
-### 1️⃣ Form Submission
-Candidate submits:
-- Selected Job Role
-- Resume (PDF)
+### 1️⃣ Form submission
+The candidate picks a job role and uploads a resume (PDF).
 
-### 2️⃣ File Processing
-- Resume file is split and extracted
-- Switch logic identifies job role
-- Corresponding job description is fetched from Google Drive
+### 2️⃣ Job description lookup
+A **Switch** node sends each role down its own path. That path searches Google Drive for a file with the role's name and downloads it.
 
-### 3️⃣ Data Embedding
-- Resume content converted into embeddings
-- Stored inside Pinecone vector database
+### 3️⃣ Text extraction
+`Task (2).json` only: the PDFs are converted to text, which is saved in a `job_description_text` field.
 
-### 4️⃣ AI Evaluation
-- AI Agent retrieves relevant job data
-- Compares resume with job requirements
-- Generates structured evaluation
+### 4️⃣ Embedding and storage
+The documents are split into chunks, embedded with Gemini and inserted into a Pinecone index.
 
-### 5️⃣ Response Handling
-- Results returned via webhook
-- Ready for logging or notification system
+### 5️⃣ AI agent
+The agent searches Pinecone through a **Vector Store Tool**. It follows strict rules:
+- It uses only the retrieved data. If something is missing, it says so instead of guessing.
+- Its answers are short and neutral, with bullet points and a limit of 150 words.
+- Dates, job titles and university names are shown in **bold**.
+
+### 6️⃣ Response
+Users can ask questions in the n8n chat or call the webhook. Webhook answers come back in the HTTP response.
+
+---
+
+## 📁 Repository Structure
+
+```
+├── Hr Automation Sys (1).json    # Workflow with the webhook API, chat agent and memory
+├── Task (2).json                 # Workflow that extracts PDF text and has the strict agent prompt
+├── Hackathon Video.mp4           # Demo video
+└── resume-screener-skill/        # Agent skill package (see below)
+    ├── SKILL.md
+    ├── references/
+    │   ├── scoring-rubric.md
+    │   └── sample-job-descriptions.md
+    └── n8n/
+        ├── resume-filter-workflow.json
+        └── SETUP.md
+```
+
+Credentials, instance IDs and webhook IDs have been removed from all workflow files.
+
+---
+
+## ⚙️ Setup
+
+1. Import a workflow into n8n: **Workflows → Import from File**.
+2. Create these credentials in n8n and select them on the matching nodes:
+   - **Google Drive OAuth2**: the "Search files and folders" and "Download file" nodes
+   - **Google Gemini (PaLM) API**: the chat model and embeddings nodes
+   - **Pinecone API**: the Pinecone Vector Store nodes
+3. Create a Pinecone index with dimension **3072**. In the Pinecone nodes, replace `YOUR_PINECONE_INDEX` with its name.
+4. Upload one job description PDF per role to Google Drive. Name each file after its role: `Backend Developer`, `Frontend Developer`, `Sqa Engineer`, `Data Scientist`.
+5. Activate the workflow, open the form URL and submit a resume.
+
+`resume-screener-skill/n8n/SETUP.md` has more detail.
+
+---
 
 ## 📡 API Endpoint
 
+`Hr Automation Sys (1).json` exposes the AI agent through a webhook.
+
 ### POST Request
 
+```
+POST https://<your-n8n-host>/webhook/LLM
+Content-Type: application/json
+```
 
-## Agent Skill: resume-screener
+```json
+{
+  "sessionId": "candidate-review-1",
+  "action": "sendMessage",
+  "chatInput": "What are the candidate's key skills?"
+}
+```
+
+| Field | Description |
+|-------|-------------|
+| `chatInput` | The question for the agent |
+| `sessionId` | Identifies the conversation for chat memory |
+| `action` | The chat action (`sendMessage`) |
+
+### Example with curl
+
+```bash
+curl -X POST "https://<your-n8n-host>/webhook/LLM" \
+  -H "Content-Type: application/json" \
+  -d '{"sessionId":"demo","action":"sendMessage","chatInput":"Skills"}'
+```
+
+### Response
+
+The answer is returned in the HTTP response body.
+
+While you build the workflow, use `/webhook-test/LLM` instead of `/webhook/LLM`.
+
+---
+
+## 🧩 Agent Skill: resume-screener
 
 The `resume-screener-skill/` folder packages this project as an agent skill. Its `SKILL.md` follows the standard skill format: YAML frontmatter, then instructions for the agent.
 
 Given a resume and a job description, the skill returns:
 
-- a 0-100 fit score
-- matched and missing requirements, with evidence quoted from the resume
-- a shortlist, maybe or reject recommendation
-- interview questions that probe the gaps
+- a **fit score** from 0 to 100
+- the **matched and missing requirements**, with evidence taken from the resume
+- a recommendation: **shortlist**, **maybe** or **reject**
+- **interview questions** that probe the gaps
 
-It also answers factual questions about a resume and ranks several resumes against one role.
+It also answers factual questions about a resume and ranks several resumes for the same role.
 
 | File | Purpose |
 |------|---------|
 | `SKILL.md` | Main skill instructions |
-| `references/scoring-rubric.md` | Scoring formula and recommendation thresholds |
+| `references/scoring-rubric.md` | Scoring formula and recommendation rules |
 | `references/sample-job-descriptions.md` | Generic job descriptions for the four roles |
-| `n8n/resume-filter-workflow.json` | The workflow without credentials, ready to import into n8n |
-| `n8n/SETUP.md` | n8n import and credential setup steps |
+| `n8n/resume-filter-workflow.json` | Workflow without credentials, ready to import |
+| `n8n/SETUP.md` | Steps to import the workflow and set up credentials |
 
-Score results are decision support for a human recruiter, not an automatic hiring decision.
+To use the skill, add the folder (or a zip with `SKILL.md` at its root) to any agent that supports skills.
+
+---
+
+## 🔒 Fairness and Privacy
+
+- Scores use only job-related evidence. Name, gender, age, religion, nationality and similar personal details are ignored.
+- The output helps a human recruiter decide. It is not an automatic hiring decision.
+- Resumes contain personal data. Tell applicants how their data is used, and delete old entries from your Pinecone index when you no longer need them.
+
+---
+
+## 🚧 Limitations and Future Work
+
+- The workflows store resumes and let you ask questions about them, but they do not score them. Scoring is done by the agent skill.
+- The form mentions logging results to a sheet and notifying HR and the applicant. These steps are not built yet.
+- Job descriptions are found by searching Drive for the role name, so each file name must match its role exactly.
+- Planned: run the skill's scoring rubric inside the n8n workflow, log results to Google Sheets and send emails to HR and applicants.
+
+---
+
+## 👩‍💻 Author
+
+**Alishba Maqsood**
